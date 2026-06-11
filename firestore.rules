@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Event document — public read/write (no auth, one-time event)
+    match /event/main {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Officials — read by anyone (token lookup + display board)
+    // Write allowed for signature submission and admin management
+    match /officials/{officialId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Logos — public read/write
+    match /logos/{logoId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Audit logs — append-only from client
+    match /audit_logs/{logId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+  }
+}
