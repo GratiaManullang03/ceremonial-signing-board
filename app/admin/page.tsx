@@ -128,6 +128,8 @@ function OfficialsTab({ state }: { state: CeremonyState }) {
   const [busy, setBusy] = useState(false)
   const [showLayoutEditor, setShowLayoutEditor] = useState(false)
   const [layoutRows, setLayoutRows] = useState<number[]>([])
+  // Which board the copied link points to: /sign (tanda tangan) or /hadir (foto).
+  const [linkMode, setLinkMode] = useState<'sign' | 'hadir'>('hadir')
 
   const sorted = [...state.officials].sort((a, b) => a.order_number - b.order_number)
 
@@ -168,7 +170,7 @@ function OfficialsTab({ state }: { state: CeremonyState }) {
   }
 
   function copySignUrl(official: Official) {
-    const url = `${window.location.origin}/sign/${official.signing_token}`
+    const url = `${window.location.origin}/${linkMode}/${official.signing_token}`
     navigator.clipboard.writeText(url).then(() => {
       setCopiedId(official.id)
       setTimeout(() => setCopiedId(null), 2000)
@@ -287,6 +289,31 @@ function OfficialsTab({ state }: { state: CeremonyState }) {
             </div>
           </div>
         )}
+      </div>
+
+      {/* Link mode: which board the copied per-official URL opens */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Tautan "Salin URL"</p>
+          <p className="mt-0.5 text-sm text-foreground">
+            {linkMode === 'hadir'
+              ? 'Board Foto — pejabat menekan tombol "Hadir" (/hadir)'
+              : 'Board Tanda Tangan — pejabat membubuhkan TTD (/sign)'}
+          </p>
+        </div>
+        <div className="flex gap-1 rounded border border-border p-1">
+          {([['hadir', 'Foto'], ['sign', 'Tanda Tangan']] as const).map(([mode, label]) => (
+            <button
+              key={mode}
+              onClick={() => setLinkMode(mode)}
+              className={`rounded px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] transition-colors ${
+                linkMode === mode ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Officials List */}

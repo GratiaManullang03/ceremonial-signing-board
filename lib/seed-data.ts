@@ -1,5 +1,5 @@
 import type { CeremonyState, Official, CeremonyLogo } from './types'
-import { TOTAL_OFFICIALS, TOTAL_LOGOS } from './types'
+import { TOTAL_LOGOS } from './types'
 
 function generateToken(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -8,72 +8,49 @@ function generateToken(): string {
   return Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('')
 }
 
-const POSITIONS: string[] = [
-  'Menteri Koordinator Bidang Perekonomian',
-  'Menteri Sekretaris Negara',
-  'Sekretaris Jenderal Kementerian Keuangan',
-  'Direktur Jenderal Anggaran',
-  'Direktur Jenderal Pajak',
-  'Inspektur Jenderal',
-  'Kepala Badan Kebijakan Fiskal',
-  'Sekretaris Jenderal Kementerian Dalam Negeri',
-  'Direktur Jenderal Otonomi Daerah',
-  'Direktur Jenderal Bina Pemerintahan Desa',
-  'Kepala Badan Perencanaan Pembangunan Nasional',
-  'Deputi Bidang Ekonomi Bappenas',
-  'Sekretaris Jenderal Kementerian PUPR',
-  'Direktur Jenderal Bina Marga',
-  'Direktur Jenderal Cipta Karya',
-  'Sekretaris Jenderal Kementerian Perhubungan',
-  'Direktur Jenderal Perhubungan Darat',
-  'Kepala Badan Pengelola Keuangan Haji',
-  'Sekretaris Daerah Provinsi',
-  'Inspektur Provinsi',
-  'Kepala Badan Pengawasan Keuangan dan Pembangunan',
-  'Deputi Bidang Koordinasi Ekonomi Makro dan Keuangan',
-  'Sekretaris Jenderal Kementerian PPN/Bappenas',
-  'Direktur Jenderal Perbendaharaan',
-  'Kepala Pusat Kajian APBN',
-  'Staf Ahli Menteri Bidang Pengeluaran Negara',
-]
-
-const NAMES: string[] = [
-  'Dr. Bambang Setiawan, M.M.',
-  'Ir. Siti Rahmawati, M.Si.',
-  'Dr. Ahmad Fauzi, S.E., M.Ak.',
-  'Prof. Dr. Retno Wulandari',
-  'Drs. Hendra Gunawan, M.Si.',
-  'Dr. Diah Permatasari, S.H.',
-  'Ir. Joko Prasetyo, M.T.',
-  'Dr. Maya Anggraini, M.M.',
-  'Drs. Agus Salim, M.A.',
-  'Dr. Ratna Dewi, S.E.',
-  'Ir. Surya Dharma, M.Sc.',
-  'Dr. Nurul Hidayah, M.Si.',
-  'Drs. Wahyu Nugroho, M.M.',
-  'Ir. Lestari Wibowo, M.T.',
-  'Dr. Fajar Ramadhan, S.H., M.H.',
-  'Dr. Indah Puspita, M.Ak.',
-  'Drs. Hadi Santoso, M.Si.',
-  'Ir. Kartika Sari, M.M.',
-  'Dr. Eko Purnomo, S.E., M.Si.',
-  'Dra. Sri Mulyani, M.A.',
-  'Dr. Budi Hartanto, S.E., M.M.',
-  'Ir. Dewi Kusumawati, M.Si.',
-  'Drs. Rizal Arifin, M.Ak.',
-  'Dr. Fitria Handayani, S.H.',
-  'Prof. Dr. Yusuf Santosa',
-  'Ir. Cindy Maharani, M.T.',
+/**
+ * Roster Sekretariat Jenderal DPR RI — pejabat eselon I & II.
+ * Sumber: list_eselon.xlsx (nama + jabatan) dicocokkan dengan foto di /public/foto.
+ * Gelar jabatan diturunkan dari satker + eselon (mis. eselon II Biro -> "Kepala Biro ...").
+ * Urutan: eselon I lebih dulu, lalu eselon II.
+ * ponytail: satu array = satu sumber kebenaran, dipakai board TT (v1) & board foto (v2).
+ */
+const ROSTER: { name: string; position: string; photo: string }[] = [
+  { name: 'Suprihartini, S.IP., M.Si', position: 'Deputi Bidang Persidangan', photo: '/foto/Suprihartini, S.IP., M.Si 197101061990032001.jpg.jpeg' },
+  { name: 'Rahmad Budiaji', position: 'Deputi Bidang Administrasi', photo: '/foto/01 Rahmad Budiaji 197008011996031001.jpg.jpeg' },
+  { name: 'Prof. Dr. Bayu Dwi Anggono, S.H., M.H.', position: 'Kepala Badan Keahlian', photo: '/foto/Prof. Dr. Bayu Dwi Anggono, S.H., M.H.  198206232005011002.jpg.jpeg' },
+  { name: 'Drs. Rusdi Hartono, M.Si.', position: 'Inspektur Utama', photo: '/foto/Komjen (Pol). Drs. Rusdi Hartono, M.Si. 69040341.jpg.jpeg' },
+  { name: 'Dr. Wiwin Sri Rahyani, S.H., M.H.', position: 'Kepala Pusat Perancangan Undang-Undang Bidang Ekonomi, Keuangan, Industri, Pembangunan, dan Kesejahteraan Rakyat', photo: '/foto/Dr. Wiwin Sri Rahyani, S.H., M.H. 197901192002122002.jpg.jpeg' },
+  { name: 'Dr. M. Najib Ibrahim, S.Ag., M.H.', position: 'Kepala Biro Pemberitaan Parlemen', photo: '/foto/Dr. M. Najib Ibrahim, S.Ag., M.H. 197202292002121001.jpg.jpeg' },
+  { name: 'Rudi Rochmansyah, S.H., M.H.', position: 'Kepala Biro Protokol dan Hubungan Masyarakat', photo: '/foto/Rudi Rochmansyah, S.H., M.H. 196902131993021001.jpg.jpeg' },
+  { name: 'Dr. Asep Ahmad Saefuloh, S.E., M.Si., QGIA. QIA', position: 'Inspektur I', photo: '/foto/Dr. Asep Ahmad Saefuloh, S.E., M.Si., QGIA. QIA 197109111997031005.jpg.jpeg' },
+  { name: 'Dr. Indra Pahlevi, S.IP., M.Si.', position: 'Kepala Biro Keuangan', photo: '/foto/Dr. Indra Pahlevi, S.IP., M.Si. 197111171998031004.jpg.jpeg' },
+  { name: 'Dr. Lidya Suryani Widayati, S.H., M.H.', position: 'Kepala Biro Hukum dan Pengaduan Masyarakat', photo: '/foto/Dr. Lidya Suryani Widayati, S.H., M.H. 197004291998032001.jpg.jpeg' },
+  { name: 'Novianto Murti Hantoro, S.H., M.H.', position: 'Kepala Pusat Perancangan Undang-Undang Bidang Politik, Hukum, dan Hak Asasi Manusia', photo: '/foto/Novianto Murti Hantoro, S.H., M.H. 197111111996031001.jpg.jpeg' },
+  { name: 'Achmad Sani Alhusain, S.E., M.A.', position: 'Kepala Biro Pengelolaan Bangunan dan Wisma', photo: '/foto/Achmad Sani Alhusain, S.E., M.A. 197205111999031003.jpg.jpeg' },
+  { name: 'Erdinal Hendradjaja, ST., M.Sc.', position: 'Kepala Pusat Teknologi Informasi', photo: '/foto/Erdinal Hendradjaja, ST., M.Sc. 198008132009121001.jpg.jpeg' },
+  { name: 'Arini Wijayanti, S.H., M.H.', position: 'Kepala Biro Persidangan I', photo: '/foto/Arini Wijayanti, S.H., M.H. 197105181998032010.jpg.jpeg' },
+  { name: 'Endang Suryastuti, S.H., M.Si.', position: 'Kepala Biro Sumber Daya Manusia Aparatur', photo: '/foto/Endang Suryastuti, S.H., M.Si. 196908011994032001.jpg.jpeg' },
+  { name: 'Dr. Furcony Putri Syakura, S.H., M.H., M.Kn., QGIA, QHIA., QIA, PQIA', position: 'Kepala Pusat Analisis Anggaran dan Akuntabilitas Keuangan Negara', photo: '/foto/Dr. Furcony Putri Syakura, S.H., M.H., M.Kn., QGIA, QHIA., QIA, PQIA 196811251993022001.jpg.jpeg' },
+  { name: 'Chairil Patria, S.IP., M.Si.', position: 'Kepala Pusat Analisis Keparlemenan', photo: '/foto/Chairil Patria, S.IP., M.Si. 197111051998031002.jpg.jpeg' },
+  { name: 'Djustiawan Widjaya, S.Sos., M.A.P.', position: 'Kepala Biro Persidangan II', photo: '/foto/Djustiawan Widjaya, S.Sos., M.A.P. 197007061998031005.jpg.jpeg' },
+  { name: 'Dian Arivani, S.E., M.S.M.', position: 'Kepala Biro Kesekretariatan Pimpinan', photo: '/foto/Dian Arivani, S.E., M.S.M. 198209082005022001.jpg.jpeg' },
+  { name: 'Dewi Pusporini, S.T., M.E.', position: 'Kepala Biro Perencanaan dan Organisasi', photo: '/foto/Dewi Pusporini, S.T., M.E. 197412111999032005.jpg.jpeg' },
+  { name: 'Waluyo, S.E, M.AP', position: 'Kepala Biro Umum', photo: '/foto/Waluyo, S.E, M.AP 197405271998031004.jpg.jpeg' },
+  { name: 'Satyanto Priambodo, S.E., M.Si., QIA', position: 'Inspektur II', photo: '/foto/Satyanto Priambodo, S.E., M.Si., QIA 196610081994031003.jpg.jpeg' },
+  { name: 'Aulia Sofyan, Ph.D.', position: 'Kepala Pusat Pengembangan Kompetensi Sumber Daya Manusia Legislatif', photo: '/foto/Aulia Sofyan, Ph.D. 197210181992031002.jpg.jpeg' },
+  { name: 'Rijal Al Huda, M.Ec.', position: 'Kepala Biro Kerja Sama Antar Parlemen dan Organisasi Internasional', photo: '/foto/Rijal Al Huda, M.Ec. 197709092002121001.jpg.jpeg' },
 ]
 
 export function createSeedOfficials(): Official[] {
-  return Array.from({ length: TOTAL_OFFICIALS }, (_, i) => ({
+  return ROSTER.map((r, i) => ({
     id: `official-${i + 1}`,
     order_number: i + 1,
-    official_name: NAMES[i] ?? `Pejabat ${i + 1}`,
-    official_position: POSITIONS[i] ?? `Jabatan ${i + 1}`,
+    official_name: r.name,
+    official_position: r.position,
     signing_token: generateToken(),
     signature_url: null,
+    photo_url: r.photo,
     is_signed: false,
     signed_at: null,
   }))
@@ -88,22 +65,18 @@ export function createSeedLogos(): CeremonyLogo[] {
   }))
 }
 
-export const SEED_DOCUMENT = `Pada hari ini, dengan penuh kesadaran dan rasa tanggung jawab, para pejabat yang bertanda tangan di bawah ini menyatakan komitmen bersama untuk melaksanakan kesepakatan yang tertuang dalam dokumen resmi ini, demi terwujudnya tata kelola pemerintahan yang baik, bersih, dan berwibawa.
-
-Para pihak sepakat untuk menjunjung tinggi prinsip transparansi, akuntabilitas, dan integritas dalam setiap pelaksanaan tugas dan kewajiban, serta senantiasa mengedepankan kepentingan bangsa dan negara di atas kepentingan pribadi maupun golongan.
-
-Kesepakatan ini menjadi landasan bersama dalam memperkuat sinergi antarinstansi, meningkatkan kualitas pelayanan publik, dan memastikan bahwa seluruh kebijakan yang diambil membawa manfaat sebesar-besarnya bagi kesejahteraan rakyat.
-
-Demikian dokumen kesepakatan ini ditandatangani secara seremonial sebagai wujud nyata komitmen bersama, untuk kemudian dilaksanakan dengan sebaik-baiknya sesuai dengan ketentuan peraturan perundang-undangan yang berlaku.`
+// Satu kalimat ikrar — sengaja singkat agar galeri foto/tanda tangan jadi fokus.
+// Naskah lengkap tetap ada di dokumen fisik. Bisa diedit dari /admin.
+export const SEED_DOCUMENT = `Dengan penuh kesadaran dan rasa tanggung jawab, kami yang bertanda tangan menyatakan komitmen bersama untuk mewujudkan tata kelola yang bersih, akuntabel, dan berintegritas demi sebesar-besarnya kesejahteraan rakyat.`
 
 export function createSeedState(): CeremonyState {
   return {
     event: {
-      title: 'Penandatanganan Nota Kesepakatan Bersama',
+      title: 'Penandatanganan Komitmen Bersama',
       subtitle:
-        'Komitmen Penguatan Tata Kelola Pemerintahan yang Akuntabel dan Berintegritas',
+        'Sekretariat Jenderal Dewan Perwakilan Rakyat Republik Indonesia',
       ceremony_date: '2026-08-17',
-      ceremony_location: 'Istana Negara, Jakarta',
+      ceremony_location: 'Gedung DPR RI, Jakarta',
       document_content: SEED_DOCUMENT,
       is_locked: false,
     },

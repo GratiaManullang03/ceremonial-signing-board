@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react'
 import type { Official } from '@/lib/types'
 import { SignatureBlock } from './signature-block'
 
@@ -10,9 +11,11 @@ function getGridCols(n: number): number {
 interface Props {
   officials: Official[]
   gridLayout?: number[] | null
+  /** Cell renderer. Defaults to the signature block; photo board passes PhotoBlock. */
+  block?: ComponentType<{ official: Official }>
 }
 
-export function SignatureGrid({ officials, gridLayout }: Props) {
+export function SignatureGrid({ officials, gridLayout, block: Block = SignatureBlock }: Props) {
   if (gridLayout && gridLayout.length > 0) {
     const maxCols = Math.max(...gridLayout)
     const cellWidth = `calc(100% / ${maxCols})`
@@ -27,8 +30,8 @@ export function SignatureGrid({ officials, gridLayout }: Props) {
         {rows.map((rowOfficials, i) => (
           <div key={i} className="flex justify-center">
             {rowOfficials.map((official) => (
-              <div key={official.id} style={{ width: cellWidth }}>
-                <SignatureBlock official={official} />
+              <div key={official.id} style={{ width: cellWidth, containerType: 'inline-size' }}>
+                <Block official={official} />
               </div>
             ))}
           </div>
@@ -44,7 +47,9 @@ export function SignatureGrid({ officials, gridLayout }: Props) {
       style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
     >
       {officials.map((official) => (
-        <SignatureBlock key={official.id} official={official} />
+        <div key={official.id} style={{ containerType: 'inline-size' }}>
+          <Block official={official} />
+        </div>
       ))}
     </div>
   )

@@ -25,6 +25,8 @@ export interface Official {
   official_position: string
   signing_token: string
   signature_url: string | null
+  /** Official portrait shown by the photo-reveal board (v2). Served from /public/foto. */
+  photo_url?: string | null
   is_signed: boolean
   signed_at: number | null
 }
@@ -44,5 +46,5 @@ export interface CeremonyState {
   audit_logs: AuditLog[]
 }
 
-export const TOTAL_OFFICIALS = 26
+export const TOTAL_OFFICIALS = 24
 export const TOTAL_LOGOS = 20
