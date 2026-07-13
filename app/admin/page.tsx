@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { getStore } from '@/lib/store'
 import type { CeremonyLogo, CeremonyState, Official } from '@/lib/types'
 
-type Tab = 'officials' | 'logos' | 'frame'
+type Tab = 'officials' | 'logos'
 
 export default function AdminPage() {
   const [state, setState] = useState<CeremonyState | null>(null)
@@ -81,7 +81,7 @@ export default function AdminPage() {
 
         {/* Tabs */}
         <div className="mb-6 flex gap-1 border-b border-border">
-          {(['officials', 'logos', 'frame'] as Tab[]).map((tab) => (
+          {(['officials', 'logos'] as Tab[]).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -93,9 +93,7 @@ export default function AdminPage() {
             >
               {tab === 'officials'
                 ? `Pejabat (${state.officials.length})`
-                : tab === 'logos'
-                ? `Logo (${state.logos.length})`
-                : 'Bingkai'}
+                : `Logo (${state.logos.length})`}
             </button>
           ))}
         </div>
@@ -105,9 +103,6 @@ export default function AdminPage() {
         )}
         {activeTab === 'logos' && (
           <LogosTab logos={state.logos} />
-        )}
-        {activeTab === 'frame' && (
-          <FrameTab frameUrl={state.event.frame_url ?? null} />
         )}
       </div>
     </main>
@@ -508,86 +503,6 @@ function OfficialsTab({ state }: { state: CeremonyState }) {
   )
 }
 
-/* ─── Frame Tab ─────────────────────────────────────────────────────── */
-
-function FrameTab({ frameUrl }: { frameUrl: string | null }) {
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [loading, setLoading] = useState(false)
-
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setLoading(true)
-    const reader = new FileReader()
-    reader.onload = async (ev) => {
-      const dataUrl = ev.target?.result as string
-      await getStore().updateEvent({ frame_url: dataUrl })
-      setLoading(false)
-    }
-    reader.readAsDataURL(file)
-    e.target.value = ''
-  }
-
-  return (
-    <div className="space-y-6">
-      <div className="rounded-lg border border-border bg-card p-5">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Bingkai Dekoratif</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Upload PNG transparan 1920×1080px dari Canva. Bingkai akan ditampilkan di atas seluruh konten papan.
-        </p>
-
-        <div className="mt-4 space-y-3">
-          {/* Preview — always shows something (custom or built-in) */}
-          <div
-            className="relative overflow-hidden rounded-lg border border-border"
-            style={{ aspectRatio: '16/9', background: 'repeating-conic-gradient(#d0d0d0 0% 25%, #f0f0f0 0% 50%) 0 0 / 16px 16px' }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={frameUrl ?? '/frame.svg'}
-              alt="Frame preview"
-              className="h-full w-full object-fill"
-            />
-            {!frameUrl && (
-              <span className="absolute bottom-2 left-2 rounded bg-black/50 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.15em] text-white">
-                Bawaan
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              disabled={loading}
-              className="rounded border border-border px-4 py-2 font-mono text-xs uppercase tracking-[0.15em] transition-colors hover:bg-muted disabled:opacity-40"
-            >
-              {loading ? 'Mengunggah...' : frameUrl ? 'Ganti Bingkai' : 'Upload Bingkai Kustom'}
-            </button>
-            {frameUrl && (
-              <button
-                onClick={async () => {
-                  if (!confirm('Kembalikan ke bingkai bawaan?')) return
-                  await getStore().updateEvent({ frame_url: null })
-                }}
-                className="rounded border border-destructive/40 px-4 py-2 font-mono text-xs uppercase tracking-[0.15em] text-destructive transition-colors hover:bg-destructive/10"
-              >
-                Kembalikan ke Bawaan
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/png,image/*"
-        className="hidden"
-        onChange={handleFileChange}
-      />
-    </div>
-  )
-}
 
 /* ─── Logos Tab ──────────────────────────────────────────────────────── */
 

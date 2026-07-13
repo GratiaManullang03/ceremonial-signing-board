@@ -10,7 +10,7 @@ import { TitleSection } from './title-section'
 import { DocumentSection } from './document-section'
 import { SignatureGrid } from './signature-grid'
 import { AutoFitGrid } from './auto-fit-grid'
-import { PhotoBlock } from './photo-block'
+import { PhotoBoard } from './photo-board'
 import { FitToScreen } from './fit-to-screen'
 import { PresentationControl } from './presentation-control'
 
@@ -20,10 +20,11 @@ export function CeremonyBoard({ variant = 'signature' }: { variant?: 'signature'
   const isPhoto = variant === 'photo'
   const { state } = useCeremony()
 
-  // Announce a fresh signature. Seed the known-signed set on first load so
-  // pre-signed officials don't all flash on refresh. ponytail: no queue —
-  // a burst just shows the latest signer.
+  // Announce fresh signatures. Seed the known-signed set on first load so
+  // pre-signed officials don't all flash on refresh. A burst is queued so every
+  // signer gets their ~5s moment one after another — never overlapping.
   const knownSigned = useRef<Set<string> | null>(null)
+  const [queue, setQueue] = useState<Official[]>([])
   const [announce, setAnnounce] = useState<Official | null>(null)
 
   useEffect(() => {
@@ -39,8 +40,15 @@ export function CeremonyBoard({ variant = 'signature' }: { variant?: 'signature'
       (o) => o.is_signed && !knownSigned.current!.has(o.id),
     )
     knownSigned.current = signedNow
-    if (fresh.length > 0) setAnnounce(fresh[fresh.length - 1])
+    if (fresh.length > 0) setQueue((q) => [...q, ...fresh])
   }, [state])
+
+  // Pull the next signer when the board is idle.
+  useEffect(() => {
+    if (announce || queue.length === 0) return
+    setAnnounce(queue[0])
+    setQueue((q) => q.slice(1))
+  }, [announce, queue])
 
   useEffect(() => {
     if (!announce) return
@@ -81,18 +89,15 @@ export function CeremonyBoard({ variant = 'signature' }: { variant?: 'signature'
 
             {/* Grid fills the remaining height; AutoFitGrid sizes cells to fit. */}
             <div className="mt-[2cqh] min-h-0 flex-1">
-              {manualLayout ? (
+              {isPhoto ? (
+                <PhotoBoard officials={state.officials} />
+              ) : manualLayout ? (
                 <SignatureGrid
                   officials={state.officials}
                   gridLayout={state.event.grid_layout}
-                  block={isPhoto ? PhotoBlock : undefined}
                 />
               ) : (
-                <AutoFitGrid
-                  officials={state.officials}
-                  block={isPhoto ? PhotoBlock : undefined}
-                  cellAspect={isPhoto ? 0.82 : 1.25}
-                />
+                <AutoFitGrid officials={state.officials} cellAspect={1.25} />
               )}
             </div>
           </div>
@@ -103,19 +108,27 @@ export function CeremonyBoard({ variant = 'signature' }: { variant?: 'signature'
             </div>
           )}
 
-          {/* Decorative frame overlay — custom upload or built-in /frame.svg */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={state.event.frame_url ?? '/frame.svg'}
-            alt=""
-            className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-            style={{ objectFit: 'fill' }}
-          />
+          {/* Formal double-line frame — pure CSS so it tracks the theme colour.
+              Outer thick line + inner thin line (::after) with a gap between. */}
+          <div className="pointer-events-none absolute inset-[1.4cqw] z-10 border-[0.28cqw] border-primary after:absolute after:inset-[0.7cqw] after:border-[0.1cqw] after:border-primary after:content-['']">
+            {/* Diamond ornaments centred on each corner. */}
+            {[
+              'left-0 top-0 -translate-x-1/2 -translate-y-1/2',
+              'right-0 top-0 translate-x-1/2 -translate-y-1/2',
+              'left-0 bottom-0 -translate-x-1/2 translate-y-1/2',
+              'right-0 bottom-0 translate-x-1/2 translate-y-1/2',
+            ].map((pos) => (
+              <span
+                key={pos}
+                className={`absolute h-[0.9cqw] w-[0.9cqw] rotate-45 bg-primary ${pos}`}
+              />
+            ))}
+          </div>
 
           <SignatureAnnouncement
             official={announce}
             withPhoto={isPhoto}
-            label={isPhoto ? 'Telah Hadir' : undefined}
+            label={isPhoto ? 'Telah Menyatakan Komitmen' : undefined}
           />
         </div>
       </FitToScreen>

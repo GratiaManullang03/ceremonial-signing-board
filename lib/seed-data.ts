@@ -72,11 +72,11 @@ export const SEED_DOCUMENT = `Dengan penuh kesadaran dan rasa tanggung jawab, ka
 export function createSeedState(): CeremonyState {
   return {
     event: {
-      title: 'Penandatanganan Komitmen Bersama',
+      title: 'Komitmen Bersama Pengelolaan Keuangan dan BMN',
       subtitle:
         'Sekretariat Jenderal Dewan Perwakilan Rakyat Republik Indonesia',
       ceremony_date: '2026-08-17',
-      ceremony_location: 'Gedung DPR RI, Jakarta',
+      ceremony_location: 'Ruang KK II',
       document_content: SEED_DOCUMENT,
       is_locked: false,
     },

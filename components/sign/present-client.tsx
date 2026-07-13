@@ -90,11 +90,11 @@ export function PresentClient({ token }: { token: string }) {
             />
           )}
           <h1 className="mt-6 font-serif text-2xl font-semibold text-foreground">
-            Kehadiran Terekam
+            Komitmen Terekam
           </h1>
           <p className="mt-3 max-w-sm text-pretty leading-relaxed text-muted-foreground">
-            Terima kasih, {official?.official_name}. Foto Anda kini tampil pada
-            layar upacara.
+            Terima kasih, {official?.official_name}. Komitmen Anda telah tercatat
+            dan foto Anda kini tampil pada layar.
           </p>
           <p className="mt-8 font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
             Halaman ini kini bersifat hanya-baca
@@ -126,8 +126,8 @@ export function PresentClient({ token }: { token: string }) {
           {official?.official_position}
         </p>
         <p className="mt-8 text-pretty text-sm leading-relaxed text-muted-foreground">
-          Tekan tombol di bawah untuk menyatakan kehadiran. Foto resmi Anda akan
-          langsung tampil pada layar upacara.
+          Tekan tombol di bawah untuk menyatakan komitmen Anda. Foto resmi Anda
+          akan langsung tampil pada layar.
         </p>
         <button
           type="button"
@@ -135,7 +135,7 @@ export function PresentClient({ token }: { token: string }) {
           disabled={status === 'submitting'}
           className="mt-8 h-16 w-full rounded-md bg-primary text-lg font-semibold text-primary-foreground transition-opacity disabled:opacity-40"
         >
-          {status === 'submitting' ? 'Menyimpan...' : 'Tekan untuk Hadir'}
+          {status === 'submitting' ? 'Menyimpan...' : 'Saya Menyatakan Komitmen'}
         </button>
       </div>
     </Shell>

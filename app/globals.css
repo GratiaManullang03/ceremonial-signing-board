@@ -53,42 +53,49 @@
 }
 
 :root {
-  /* Ivory ceremonial paper + deep ink + gold/garnet accents */
-  --background: oklch(0.971 0.012 85);
-  --foreground: oklch(0.215 0.02 264);
-  --card: oklch(0.985 0.008 85);
-  --card-foreground: oklch(0.215 0.02 264);
-  --popover: oklch(0.985 0.008 85);
-  --popover-foreground: oklch(0.215 0.02 264);
-  --primary: oklch(0.255 0.03 264);
-  --primary-foreground: oklch(0.971 0.012 85);
-  --secondary: oklch(0.93 0.014 85);
-  --secondary-foreground: oklch(0.255 0.03 264);
-  --muted: oklch(0.93 0.014 85);
-  --muted-foreground: oklch(0.5 0.02 264);
-  --accent: oklch(0.62 0.11 75);
-  --accent-foreground: oklch(0.985 0.008 85);
-  --gold: oklch(0.66 0.1 78);
-  --gold-foreground: oklch(0.255 0.03 264);
-  --garnet: oklch(0.42 0.13 18);
+  /* Digitall cold-blue palette — single source of truth, maps 1:1 on save. */
+  --ek-blue: #5377d7; /* biru utama (primary) */
+  --ek-blue-strong: #315bc5; /* biru tegas (hover/active) */
+  --ek-blue-soft: #eef5ff; /* biru muda (background halus) */
+
+  /* Cool near-white paper + deep blue ink. ponytail: --gold/--garnet keep
+     their names but now point to blue so the many gold/garnet utility classes
+     across the board turn blue without a repo-wide rename. */
+  --background: #f5f8ff;
+  --foreground: #1e2a44;
+  --card: #ffffff;
+  --card-foreground: #1e2a44;
+  --popover: #ffffff;
+  --popover-foreground: #1e2a44;
+  --primary: var(--ek-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--ek-blue-soft);
+  --secondary-foreground: var(--ek-blue-strong);
+  --muted: var(--ek-blue-soft);
+  --muted-foreground: #5b6b8c;
+  --accent: var(--ek-blue);
+  --accent-foreground: #ffffff;
+  --gold: var(--ek-blue);
+  --gold-foreground: #ffffff;
+  --garnet: var(--ek-blue-strong);
   --destructive: oklch(0.505 0.2 27);
-  --border: oklch(0.84 0.02 80);
-  --input: oklch(0.84 0.02 80);
-  --ring: oklch(0.66 0.1 78);
-  --chart-1: oklch(0.66 0.1 78);
-  --chart-2: oklch(0.42 0.13 18);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: #d6e2f7;
+  --input: #d6e2f7;
+  --ring: var(--ek-blue);
+  --chart-1: var(--ek-blue);
+  --chart-2: var(--ek-blue-strong);
+  --chart-3: #7d95e0;
+  --chart-4: #a9bced;
+  --chart-5: #cbd8f5;
   --radius: 0.25rem;
-  --sidebar: oklch(0.255 0.03 264);
-  --sidebar-foreground: oklch(0.95 0.01 85);
-  --sidebar-primary: oklch(0.66 0.1 78);
-  --sidebar-primary-foreground: oklch(0.215 0.02 264);
-  --sidebar-accent: oklch(0.31 0.03 264);
-  --sidebar-accent-foreground: oklch(0.95 0.01 85);
-  --sidebar-border: oklch(0.35 0.03 264);
-  --sidebar-ring: oklch(0.66 0.1 78);
+  --sidebar: var(--ek-blue-strong);
+  --sidebar-foreground: #eef5ff;
+  --sidebar-primary: var(--ek-blue);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2a4ea8;
+  --sidebar-accent-foreground: #eef5ff;
+  --sidebar-border: #3d64c9;
+  --sidebar-ring: var(--ek-blue);
 }
 
 .dark {

@@ -7,8 +7,6 @@ export interface CeremonyEvent {
   is_locked: boolean
   /** Custom per-row official counts, e.g. [3, 5, 5, 5, 5, 3]. null = auto grid. */
   grid_layout?: number[] | null
-  /** Decorative frame overlay image (base64 data URL). Rendered on top of all content. */
-  frame_url?: string | null
 }
 
 export interface CeremonyLogo {
